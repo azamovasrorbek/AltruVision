@@ -1,0 +1,129 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AltruVision | Intro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap');
+
+        :root {
+            --neon-blue: #00f2ff;
+            --neon-purple: #bc13fe;
+            --dark-bg: #020205;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            margin: 0;
+            overflow: hidden; /* Skrolni o'chirib qo'yadi */
+            font-family: 'Rajdhani', sans-serif;
+            background-image: linear-gradient(rgba(2, 2, 5, 0.9), rgba(2, 2, 5, 0.9)),
+                              url("{% static 'img/v.jpg' %}");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .font-futuristic { font-family: 'Orbitron', sans-serif; }
+
+        /* Video konteyneri */
+        .video-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        video {
+            max-width: 90%;
+            max-height: 80%;
+            border-radius: 20px;
+            box-shadow: 0 0 50px rgba(0, 242, 255, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-ui {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .skip-btn {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            padding: 12px 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--neon-blue);
+            color: var(--neon-blue);
+            border-radius: 50px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .skip-btn:hover {
+            background: var(--neon-blue);
+            color: #000;
+            box-shadow: 0 0 20px var(--neon-blue);
+            transform: scale(1.05);
+        }
+
+        .logo-box {
+            position: fixed;
+            top: 30px;
+            left: 40px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="logo-box">
+        <img src="{% static 'img/a.jpg' %}" alt="Logo" class="h-12 w-12 object-contain rounded-full shadow-lg border border-white/20">
+        <div class="text-2xl font-futuristic font-black tracking-tighter gradient-text uppercase italic">ALTRUVISION</div>
+    </div>
+
+    <div class="video-container">
+        <video autoplay muted controls playsinline>
+            <source src="{% static 'video/intro.mp4' %}" type="video/mp4">
+            Sizning brauzeringiz videoni qo'llab-quvvatlamaydi.
+        </video>
+    </div>
+
+    <a href="{% url 'index' %}" class="skip-btn group flex items-center gap-3">
+        O'TKAZIB YUBORISH
+        <i class="fas fa-chevron-right text-xs group-hover:translate-x-1 transition"></i>
+    </a>
+
+    <div class="absolute inset-0 pointer-events-none opacity-30">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-cyan-500 rounded-full blur-[150px]"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-600 rounded-full blur-[150px]"></div>
+    </div>
+
+    <script>
+        // Video tugaganda avtomatik home sahifasiga o'tish
+        const video = document.querySelector('video');
+        video.onended = function() {
+            window.location.href = "{% url 'index' %}";
+        };
+    </script>
+</body>
+</html>
